@@ -1,0 +1,25 @@
+.body,html{
+  display: flex;
+  justify-content: center; 
+  align-items: center; 
+}
+.component{
+  height: 100px;
+  width: 500PX;
+  background-color: #ffffff;
+}
+
+.text{
+  color: black;
+}
+
+.heading{
+  display: flex;
+  justify-content: space-between;
+  padding: 10px;
+}
+
+#select{
+  justify-content: center;
+  width: 30px;
+}
