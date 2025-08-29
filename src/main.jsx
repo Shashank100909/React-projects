@@ -10,11 +10,6 @@ import App from './App.jsx'
 // import Weather from './Weather.jsx'
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    {/* <Props/>  */}
-    {/* <PasswordGenerator/> */}
      <App/>
-     {/* <Navbar/> */}
-     {/* <CurrencyInput/> */}
-      {/* <BgColour/> */}
   </StrictMode>
 )
