@@ -15,13 +15,14 @@ function Shopping() {
     }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    api.post("/product", product).then((res) => {
+   await api.post("/product", product).then((res) => {
       console.log("Response:", res.data);
     });
     setShowModal(false);
     setProduct({ name: "", price: 0 });
+    getProducts();
   };
 
   const addProductToCart = (productId) => {
@@ -31,7 +32,12 @@ function Shopping() {
     });
   };
 
-  useEffect(() => {
+  const deleteProduct = async (productId) => {
+   await api.delete(`/product/${productId}`);
+    getProducts();
+  };
+
+  
     const getProducts = async () => {
       try {
         const res = await api.get("/product");
@@ -40,8 +46,10 @@ function Shopping() {
         console.log("data not found");
       }
     };
+    useEffect(() => {
     getProducts();
   }, []);
+
 
   return (
     <>
@@ -70,7 +78,7 @@ function Shopping() {
   <button
     onClick={() => setShowModal(true)}
     style={{
-      backgroundColor: "#896A58", // brown from palette
+      backgroundColor: "#896A58", 
       color: "white",
       border: "none",
       padding: "10px 20px",
@@ -149,6 +157,20 @@ function Shopping() {
                   }}
                 >
                   Buy Now
+                </button>
+                <button
+                  onClick={() => deleteProduct(p.id)}
+                  style={{
+                    backgroundColor: "rgba(255, 0, 0, 0.99)",
+                    color: "white",
+                    border: "none",
+                    padding: "6px 12px",
+                    borderRadius: "4px",
+                    cursor: "pointer",
+                    fontWeight: "500",
+                  }}
+                >
+                  Delete product
                 </button>
               </div>
             </li>

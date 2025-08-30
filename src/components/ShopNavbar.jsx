@@ -25,7 +25,7 @@ function ShopNavbar() {
             letterSpacing: "1px",
           }}
         >
-          🛍️ ShopEase
+          🛍️ Shashank
         </span>
 
         <Link
