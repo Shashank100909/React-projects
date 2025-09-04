@@ -1,6 +1,7 @@
 import { useState } from "react";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 
 function Login() {
   const [username, setUsername] = useState("");
@@ -28,7 +29,6 @@ function Login() {
 
   return (
     <div style={{ display: "flex", height: "100vh", overflow: "hidden" }}>
-      {/* Left Side Image / Welcome */}
       <div
         style={{
           flex: 1,
@@ -121,8 +121,11 @@ function Login() {
           >
             Login
           </button>
-
-        
+         
+        <p style={{ marginTop: "15px", textAlign: "center" }}>
+             Do not have account? 
+          <Link to="/register">Register</Link>
+          </p>
           {success && <p style={{ color: "green", marginTop: "10px" }}>{success}</p>}
           {error && <p style={{ color: "red", marginTop: "10px" }}>{error}</p>}
         </div>

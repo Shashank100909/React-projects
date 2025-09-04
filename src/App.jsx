@@ -8,6 +8,8 @@ import Counter from './1practice/Counter.jsx'
 import Login from "./login"
 import Shopping from "./pages/shoppingPage.jsx"
 import Cart from "./pages/cartPage.jsx"
+import Register from "./pages/register.jsx"
+import "./App"
 
 function App() {
   return (
@@ -23,6 +25,7 @@ function App() {
         <Route path="/weather" element={<Weather />} />
         <Route path="/shopping-page" element={<Shopping/>}/>
         <Route path="/cart" element={<Cart/>}/>
+        <Route path="/register" element={<Register/>}></Route>
         {/* <Route path="*" element={<div>Welcome! Select a page from the navbar.</div>} /> */}
       </Routes>
     </BrowserRouter>
